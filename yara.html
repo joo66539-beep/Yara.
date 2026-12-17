@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ليارا ❣️</title>
+<meta name="claude:search" content="صفحة هدية رومانسية بالعربي: كروت تتقلب واحد واحد وفي الآخر رسالة شكر. A small Arabic love-note page with tap-through cards.">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffadd0;--ink:#4a1030;--card:#ffe6f1;--hot:#b3125a;--on:#fff;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:20px/1.8 Tajawal,sans-serif;text-align:center}
+main{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px;padding:24px;overflow:hidden}
+h1{font:400 clamp(64px,22vw,120px)/1.3 Lalezar,Tajawal,sans-serif;color:var(--hot)}
+.card{background:var(--card);width:min(100%,360px);min-height:340px;border-radius:180px 180px 24px 24px;padding:56px 28px 32px;display:flex;flex-direction:column;justify-content:center;gap:12px;animation:flip .5s ease}
+.card span{font-size:64px}
+h2{font:400 40px/1.4 Lalezar,Tajawal,sans-serif;color:var(--hot)}
+button{font:700 20px Tajawal,sans-serif;background:var(--hot);color:var(--on);border:0;border-radius:99px;padding:14px 40px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@keyframes flip{from{transform:rotateY(90deg)}}
+.h{position:fixed;bottom:-40px;font-size:28px;animation:up 4s linear forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-110vh)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.h{display:none}}
+</style>
+</head>
+<body>
+<main id="m" aria-live="polite"></main>
+<script>
+const m=document.getElementById('m');
+const cards=[
+['😂','دمك خفيف','بتعرفي تضحكيني حتى وأنا مش طايق نفسي.'],
+['🤍','حنينة','حنيتك بتخلي أي يوم تقيل يعدي أخف.'],
+['🗣️','طريقة كلامك','أي كلام عادي منك ليه طعم تاني، وممكن أسمعك بالساعات.']];
+let i=-1;
+function show(){
+ if(i<0) m.innerHTML='<h1>يارا</h1><p>عملتلك حاجة صغيرة عشان وجودك حلو في حياتي</p><button>افتحيها</button>';
+ else if(i<cards.length){const [e,t,p]=cards[i];m.innerHTML=`<div class="card"><span>${e}</span><h2>${t}</h2><p>${p}</p></div><button>${i<2?'اللي بعده':'لسه في حاجة'}</button>`}
+ else{m.innerHTML='<h2>شكرا لوجودك ❣️</h2><p>وردي بسرعه بعد كده 🙄</p><button>من الأول</button>';
+  for(let k=0;k<24;k++){const h=document.createElement('i');h.className='h';h.textContent='❣️';h.style.left=Math.random()*95+'%';h.style.animationDelay=Math.random()*2+'s';document.body.append(h);setTimeout(()=>h.remove(),6500)}}
+ m.querySelector('button').onclick=()=>{i=i>=cards.length?-1:i+1;show()};
+}
+show();
+</script>
+</body>
+</html>
